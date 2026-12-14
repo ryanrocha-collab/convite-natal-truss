@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite de Natal TRUSS</title>
+<meta name="claude:search" content="Convite animado para a confraternização de Natal da TRUSS em 18 de dezembro de 2026, ao meio-dia. Fundo vermelho com uma árvore feita de barras de dados, um varal de bolinhas com a data, uma frase em formato de árvore escrita como código e contagem regressiva. Tem um joguinho escondido (easter egg) em que um caminhão pega enfeites para decorar uma árvore de prateleiras em fundo verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#7c1117;--bg2:#5c0a0f;--bg3:#9a1c23;--ink:#fbeee0;--mut:#f1cbbf;--gold:#f2c35b;--pink:#f5a3b7;--blue:#9cc8dc;--green:#0d3b1e;--line:#f4f1e8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button,a.bt{font:600 17px/1 "Familjen Grotesk",system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#5c0a0f;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .2s}
+button:hover,a.bt:hover{transform:translateY(-2px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ghost{background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
+
+/* enfeites de fundo (no lugar das bolinhas brancas) */
+#enfeites{position:fixed;inset:0;pointer-events:none;z-index:0}
+#enfeites span{position:absolute;display:block;opacity:.8;transform-origin:50% 0;animation:balanca 4s ease-in-out infinite alternate}
+#enfeites svg,.cai svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes balanca{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+
+main{position:relative;z-index:1}
+.band{padding-block:clamp(36px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+
+/* capa */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,72px);max-width:1240px;margin:auto;padding-block:clamp(20px,4vw,48px)}
+.tree svg{display:block;width:100%;height:auto;max-height:88svh;margin:auto;overflow:visible}
+.row{transform-box:fill-box;transform-origin:center;animation:cresce .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cresce{from{transform:scaleX(0);opacity:0}}
+.sh{animation:pisca 2s ease-in-out infinite alternate}
+@keyframes pisca{to{opacity:.25}}
+.tstar{transform-box:fill-box;transform-origin:center;animation:surge .8s 2.1s cubic-bezier(.3,1.6,.5,1) both,brilho 2.4s 3s ease-in-out infinite alternate}
+@keyframes surge{from{transform:scale(0) rotate(-120deg)}}
+@keyframes brilho{to{transform:scale(1.12) rotate(8deg)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 2.4s 3s ease-in-out infinite alternate}
+@keyframes halo{from{opacity:.15}to{opacity:.45;transform:scale(1.3)}}
+
+.copy{display:grid;gap:22px;animation:sobe .9s .4s both}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+.kick{font-size:19px;color:var(--mut)}
+.kick b{color:var(--ink);font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(38px,5.2vw,60px);line-height:1.02;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.8vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.015em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:34em}
+.when{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:20px;background:var(--bg2);width:fit-content;max-width:100%}
+.when .d{font:700 clamp(46px,6vw,64px)/.9 "Space Mono",monospace;color:var(--gold);background:var(--bg);border-radius:14px;padding:10px 14px}
+.when span:last-child{font-size:18px;line-height:1.3}
+.when b{font-size:21px}
+.count{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.count div{background:var(--bg3);border-radius:14px;padding:10px 12px;min-width:74px;text-align:center}
+.count b{display:block;font:700 30px/1 "Space Mono",monospace}
+.count span{font-size:14px;color:var(--mut)}
+.count .big{font-size:24px;font-weight:700;color:var(--gold)}
+.falta{font-size:15px;color:var(--mut);margin-bottom:-12px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ok{min-height:1.5em;color:var(--gold);font-weight:600}
+
+/* varal */
+.varal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);position:relative;overflow:hidden}
+#varal{width:100%;height:auto;display:block;overflow:visible}
+.sw{transform-box:view-box;animation:balanca 3.2s ease-in-out infinite alternate}
+.feliz{font-size:clamp(34px,4.2vw,54px);line-height:1.05;font-weight:400}
+.feliz sup{font-size:.36em;vertical-align:top;margin-left:6px;color:var(--mut)}
+.feliz .ano{font-size:1.25em;font-weight:600}
+.feliz .ano small{font-size:.42em;vertical-align:super;font-weight:400}
+.v-dir{align-self:end;display:grid;gap:28px;padding-bottom:4vw}
+.de{font-size:clamp(28px,3vw,40px);line-height:1.1}
+.de small{font-size:.5em;color:var(--mut);margin-right:6px}
+.desejo{font-size:clamp(20px,2vw,26px);line-height:1.3;max-width:20em}
+.data-txt{font-size:15px;color:var(--mut);text-align:center;margin-top:8px}
+
+/* árvore de código */
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.codetree{margin:0;background:var(--bg2);border-radius:28px;padding:clamp(28px,4vw,48px) 16px;text-align:center;font:700 clamp(19px,3.1vw,38px)/1.32 "Space Mono",monospace;position:relative}
+.codetree p{white-space:nowrap;animation:digita .6s steps(8) both}
+.codetree .a{color:var(--pink)}
+.codetree .t{letter-spacing:-.12em;color:var(--ink)}
+.codetree svg.ic{width:1.05em;height:1.05em;vertical-align:-.16em;color:var(--gold)}
+@keyframes digita{from{clip-path:inset(0 100% 0 0)}}
+.estrela{background:none!important;border:0!important;padding:0;min-height:56px;width:64px;margin:0 auto 6px;color:var(--gold);display:flex}
+.estrela svg{width:46px;height:46px;animation:gira 6s linear infinite}
+.estrela.pulo svg{animation:pulo .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes pulo{50%{transform:scale(1.45) rotate(40deg)}}
+.dica{font:400 14px/1.4 "Familjen Grotesk",sans-serif;color:var(--mut);margin-top:18px}
+.texto{display:grid;gap:20px}
+.texto p{font-size:18px;color:var(--mut);max-width:34em}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.info div{background:var(--bg3);border-radius:16px;padding:14px 16px}
+.info dt{font-size:14px;color:var(--mut)}
+.info dd{margin:2px 0 0;font-size:18px;font-weight:700}
+.info .pend{color:var(--gold);font-weight:600}
+footer{position:relative;z-index:1;text-align:center;padding:32px 16px 44px;color:var(--mut);font-size:15px;background:var(--bg2)}
+footer b{color:var(--ink)}
+
+/* chuva de enfeites */
+.cai{position:fixed;top:-48px;z-index:60;pointer-events:none;animation:cai 3s linear both}
+@keyframes cai{to{transform:translateY(112vh) rotate(300deg)}}
+
+/* jogo escondido */
+.jogo{position:fixed;inset:0;z-index:80;background:var(--green);touch-action:none}
+.jogo[hidden]{display:none}
+#gcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:12px max(16px,3vw);color:var(--line);font:700 22px/1 "Space Mono",monospace;pointer-events:none}
+.hud #glives{display:flex;gap:4px;flex:1}
+.hud #glives svg{width:20px;height:24px}
+.hud #glives svg.off{opacity:.2}
+.hud button{pointer-events:auto;background:transparent;border-color:var(--line);color:var(--line);width:48px;padding:0;font-size:26px}
+.gpanel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 32px));background:rgba(13,59,30,.94);border:2px solid var(--line);border-radius:4px;padding:28px 24px;display:grid;gap:16px;text-align:center;color:var(--line)}
+.gpanel[hidden]{display:none}
+.gpanel h2{font-size:clamp(26px,4vw,34px)}
+.gpanel p{font-size:17px;line-height:1.5}
+.gpanel .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gpanel button{background:var(--gold);border-color:var(--gold);color:#0d3b1e}
+.gpanel .ghost{color:var(--line)!important;border-color:var(--line)!important}
+.legenda[hidden]{display:none}
+.legenda{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:15px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda svg{width:22px;height:26px}
+
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:8px}
+ .tree svg{max-height:62svh}
+ #enfeites .m{display:none}
+ .varal{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+ #varal{max-width:270px}
+ .v-dir{padding-bottom:0;justify-items:center}
+ .msg{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .info{grid-template-columns:minmax(0,1fr)}
+ .count div{min-width:0;flex:1}
+ .when{padding-right:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="enfeites" aria-hidden="true"></div>
+
+<main>
+ <section class="hero band" aria-label="Convite">
+  <div class="tree"><svg id="arvore" viewBox="0 0 400 584" role="img" aria-label="Árvore de Natal feita de barras coloridas, com bolinhas de enfeite e uma estrela dourada"></svg></div>
+  <div class="copy">
+   <p class="kick"><b>TRUSS</b> convida você</p>
+   <h1>Confraternização de Natal</h1>
+   <p class="lead">Depois de um ano inteiro conectando frotas, chegou a hora de desligar o motor e conectar a gente. Vem brindar as conquistas de 2026 com quem fez tudo isso rodar.</p>
+   <div class="when"><span class="d">18</span><span><b>sexta-feira, 12h</b><br>dezembro de 2026</span></div>
+   <p class="falta">Faltam</p>
+   <div class="count" id="count" aria-live="off"></div>
+   <div class="ctas"><button id="vou" type="button">Eu vou!</button><a class="bt ghost" href="#convite">Ver o convite</a></div>
+   <p class="ok" id="ok" aria-live="polite"></p>
+  </div>
+ </section>
+
+ <section class="varal band" id="convite" aria-label="Varal de enfeites">
+  <div class="v-esq"><p class="feliz">Feliz Natal<sup>& boas festas</sup><br><span class="ano"><small>20</small>26</span></p></div>
+  <div><svg id="varal" viewBox="0 0 300 800" role="img" aria-label="Varal com quatro bolinhas de Natal formando a data 18 12"><path id="corda" d="M150 -10 C 110 90, 205 150, 150 245 S 85 365, 165 440 S 250 560, 196 660" fill="none" stroke="#9cc8dc" stroke-width="3" stroke-linecap="round"/><g id="bolas"></g></svg>
+   <p class="data-txt">18 de dezembro de 2026, ao meio-dia</p></div>
+  <div class="v-dir"><p class="de"><small>Com carinho,</small>família TRUSS</p><p class="desejo">Que tudo o que você deseja chegue no destino certo, na hora certa.</p></div>
+ </section>
+
+ <section class="band">
+  <div class="wrap msg">
+   <figure class="codetree" aria-label="Em 2026 rodamos juntos, no Natal celebramos!">
+    <button class="estrela" id="estrela" type="button" aria-label="Estrela da árvore"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M24 4v12M24 32v12M4 24h12M32 24h12M10 10l8 8M30 30l8 8M38 10l-8 8M18 30l-8 8"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></button>
+    <p class="a" style="animation-delay:.2s">{ }</p>
+    <p class="a" style="animation-delay:.5s">{em}</p>
+    <p class="a" style="animation-delay:.8s">{2026}</p>
+    <p class="a" style="animation-delay:1.1s">{“rodamos”}</p>
+    <p style="animation-delay:1.4s">{_(<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5.5h12.5v10H1.5zM14 9h4.2l3.8 4v2.5h-8z"/><circle cx="6" cy="17.5" r="2" fill="currentColor"/><circle cx="17.5" cy="17.5" r="2" fill="currentColor"/></svg>)_juntos}</p>
+    <p style="animation-delay:1.7s">{&lt;‘no Natal’&gt;}</p>
+    <p style="animation-delay:2s">{(‘celebramos!’)}</p>
+    <p class="t" style="animation-delay:2.3s">|||</p>
+    <figcaption class="dica">Psst: a estrela esconde um presente.</figcaption>
+   </figure>
+   <div class="texto">
+    <h2>A festa só fica completa com você</h2>
+    <p>Teve meta batida, cliente novo, frota rodando e muita gente boa fazendo acontecer. Agora é a nossa vez de estacionar o caminhão, puxar uma cadeira e brindar juntos.</p>
+    <p>Traga o seu melhor sorriso e o espírito natalino: vai ter conversa boa, comida gostosa e aquele clima de família que só a TRUSS tem.</p>
+    <dl class="info">
+     <div><dt>Data</dt><dd>Sex, 18/12/2026</dd></div>
+     <div><dt>Horário</dt><dd>12h (meio-dia)</dd></div>
+    </dl>
+    <div class="ctas"><button id="copiar" type="button">Copiar convite</button></div>
+    <p class="ok" id="copiado" aria-live="polite"></p>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><b>TRUSS</b> · Natal 2026 · Te esperamos dia 18, ao meio-dia!</footer>
+
+<div class="jogo" id="jogo" hidden role="dialog" aria-label="Jogo: enfeite a árvore">
+ <canvas id="gcv"></canvas>
+ <div class="hud"><span id="gscore">0</span><span id="glives"></span><button id="gfechar" type="button" aria-label="Fechar o jogo">×</button></div>
+ <div class="gpanel" id="gpanel">
+  <h2 id="gtit">Enfeite a árvore da TRUSS</h2>
+  <p id="gtxt">Mova o caminhão para pegar os enfeites que caem: cada um vai direto para uma prateleira da árvore. Desvie dos bugs!</p>
+  <div class="legenda" id="glegenda"></div>
+  <p id="gbest"></p>
+  <div class="row2"><button id="gplay" type="button">Começar</button><button id="gsair" class="ghost" type="button">Voltar ao convite</button></div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL=['#f2c35b','#f5a3b7','#9cc8dc','#9fd3b4','#f08a3c','#fbeee0','#e0413a'];
+let seed=11;
+const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const f=n=>n.toFixed(1);
+const orn=(x,y,a,c,cap='#f2c35b')=>`<circle cx="${f(x)}" cy="${f(y-a*1.45)}" r="${f(a*.22)}" fill="none" stroke="${cap}" stroke-width="${f(a*.14)}"/><rect x="${f(x-a*.36)}" y="${f(y-a*1.25)}" width="${f(a*.72)}" height="${f(a*.45)}" rx="${f(a*.08)}" fill="${cap}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(a)}" fill="${c}"/><ellipse cx="${f(x-a*.36)}" cy="${f(y-a*.36)}" rx="${f(a*.28)}" ry="${f(a*.17)}" fill="#fff" opacity=".55" transform="rotate(-30 ${f(x-a*.36)} ${f(y-a*.36)})"/>`;
+const starPath=(cx,cy,R,q,n=5)=>{let d='';for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,m=i%2?q:R;d+=(i?'L':'M')+f(cx+Math.cos(a)*m)+' '+f(cy+Math.sin(a)*m)}return d+'Z'};
+
+/* árvore de barras (estética da referência, em vermelho) */
+function barTree(){
+ const cx=200,rows=36,y0=92,dy=12,cols=['#fbeee0','#f2c35b','#9fd3b4','#4fae74','#f08a3c','#9cc8dc','#f5a3b7','#fbeee0','#e9d3b0'];
+ let s='';
+ for(let i=0;i<rows;i++){
+  const y=y0+i*dy,tier=(i%9)/8,half=(14+i*4.9)*(.8+.12*tier+.16*r());
+  let x=cx-half,g='';
+  while(x<cx+half){
+   const len=Math.min(6+r()*58,cx+half-x),t=r(),c=cols[Math.floor(r()*cols.length)];
+   const sh=r()<.2?` class="sh" style="animation-delay:${(r()*4).toFixed(2)}s;animation-duration:${(1.2+r()*2.4).toFixed(2)}s"`:'';
+   if(t<.55){const h=3+Math.round(r()*4);g+=`<rect x="${f(x)}" y="${f(y-h/2)}" width="${f(len)}" height="${h}" fill="${c}"${sh}/>`}
+   else if(t<.75){for(let k=0;k<len-2;k+=6)g+=`<rect x="${f(x+k)}" y="${y-1.5}" width="3" height="3" fill="${c}"/>`}
+   else if(t<.88){g+=`<rect x="${f(x)}" y="${y-.75}" width="${f(len)}" height="1.5" fill="${c}" opacity=".8"${sh}/>`}
+   x+=len+(r()<.5?2:4+r()*6);
+  }
+  if(i>2&&r()<.42)g+=orn(cx-half*.85+r()*half*1.7,y-1,3.4+r()*2.6,PAL[Math.floor(r()*PAL.length)]);
+  s+=`<g class="row" style="animation-delay:${(.25+i*.045).toFixed(2)}s">${g}</g>`;
+ }
+ const ty=y0+rows*dy+6;
+ s+=`<g class="row" style="animation-delay:${(.25+rows*.045).toFixed(2)}s">${[0,1,2].map(k=>`<rect x="${191.5+k*6.5}" y="${ty}" width="3" height="40" fill="#fbeee0"/>`).join('')}</g>`;
+ s+=`<circle class="halo" cx="200" cy="56" r="30" fill="#f2c35b" opacity=".2"/><g class="tstar"><path d="${starPath(200,56,22,9)}" fill="#f2c35b"/></g>`;
+ $('#arvore').innerHTML=s;
+}
+
+/* enfeites flutuando no fundo */
+function fundo(){
+ let h='';
+ for(let i=0;i<18;i++){
+  const sz=12+r()*18;
+  const meio=i%3===0,lx=meio?20+r()*60:(i%2?r()*8+1:r()*8+90);
+  h+=`<span${meio?' class="m"':''} style="left:${lx.toFixed(1)}%;top:${(r()*92+3).toFixed(1)}%;width:${sz.toFixed(0)}px;animation-duration:${(2.6+r()*3).toFixed(1)}s;animation-delay:-${(r()*3).toFixed(1)}s"><svg viewBox="-12 -24 24 36"><line x1="0" y1="-24" x2="0" y2="-16" stroke="#fbeee0" stroke-opacity=".5" stroke-width="1.2"/>${orn(0,0,10,PAL[i%PAL.length])}</svg></span>`;
+ }
+ $('#enfeites').innerHTML=h;
+}
+
+/* varal com a data */
+function varal(){
+ const p=$('#corda'),L=p.getTotalLength();
+ const bolas=[[.26,'1',-28,'#f2c35b'],[.42,'8',46,'#4fae74'],[.72,'1',-12,'#f5a3b7'],[.985,'2',40,'#9cc8dc']];
+ $('#bolas').innerHTML=bolas.map(([fr,t,dx,cap],i)=>{
+  const q=p.getPointAtLength(L*fr),bx=q.x+dx,by=q.y+16,R=44;
+  return `<g class="sw" style="transform-origin:${f(q.x)}px ${f(q.y)}px;animation-duration:${(2.6+i*.5).toFixed(1)}s;animation-delay:-${i*.7}s"><line x1="${f(q.x)}" y1="${f(q.y)}" x2="${f(bx)}" y2="${f(by)}" stroke="#9cc8dc" stroke-width="2"/><path d="M${f(bx-8)} ${f(by+2)} a8 8 0 0 1 16 0" fill="none" stroke="${cap}" stroke-width="3"/><rect x="${f(bx-13)}" y="${f(by)}" width="26" height="15" rx="2" fill="${cap}"/><circle cx="${f(bx)}" cy="${f(by+12+R)}" r="${R}" fill="#f3e6d3"/><text x="${f(bx)}" y="${f(by+12+R)}" text-anchor="middle" dominant-baseline="central" font-family="Familjen Grotesk,sans-serif" font-size="52" font-weight="600" fill="#8e1b22">${t}</text></g>`;
+ }).join('');
+}
+
+/* contagem regressiva */
+const alvo=new Date(2026,11,18,12),depois=new Date(2026,11,19);
+function tick(){
+ const now=new Date(),el=$('#count');
+ if(now>=depois){$('.falta').hidden=true;el.innerHTML='<p class="big">Obrigado por celebrar com a gente!</p>';return}
+ if(now>=alvo){$('.falta').hidden=true;el.innerHTML='<p class="big">É hoje! Te esperamos.</p>';return}
+ let s=Math.floor((alvo-now)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+ el.innerHTML=[[d,d===1?'dia':'dias'],[h,h===1?'hora':'horas'],[m,'min'],[s,'seg']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('');
+}
+
+/* chuva de enfeites */
+function chuva(){
+ if(RM)return;
+ for(let i=0;i<28;i++){
+  const s=document.createElement('span'),sz=14+Math.random()*18;
+  s.className='cai';
+  s.style.cssText=`left:${(Math.random()*96).toFixed(1)}%;width:${sz.toFixed(0)}px;animation-duration:${(2.2+Math.random()*1.8).toFixed(2)}s;animation-delay:${(Math.random()*.7).toFixed(2)}s`;
+  s.innerHTML=`<svg viewBox="-12 -18 24 30">${orn(0,0,10,PAL[i%PAL.length])}</svg>`;
+  s.addEventListener('animationend',()=>s.remove());
+  document.body.appendChild(s);
+ }
+}
+
+/* ===== jogo escondido: enfeite a árvore ===== */
+const G={open:false,run:false,score:0,lives:5,items:[],parts:[],floats:[],dec:[],ord:[],t:0,sp:0,best:0,x:0,tx:0,shake:0,last:0,l:0,r:0,hits:0,bed:null};
+const cv=$('#gcv'),g=cv.getContext('2d');
+const GP=['#f2c35b','#f5a3b7','#9cc8dc','#e0413a','#f08a3c','#fbeee0','#c9a2f0'];
+const LINE='#f4f1e8',VERDE='#0d3b1e';
+const SH=[[-1,.22,.12],[1,.28,.14],[-1,.38,.22],[1,.44,.24],[-1,.54,.31],[1,.59,.33],[-1,.69,.41],[1,.73,.43]];
+let W=0,H=0,S=1,geo={sh:[],slots:[]};
+function geom(){
+ const cx=W/2,sh=[],slots=[];
+ SH.forEach(([sd,fy,fw])=>{
+  const y=H*fy,hw=fw*S*1.05,x1=cx+sd*6,x2=cx+sd*(6+hw);
+  sh.push({x1,x2,y,wh:S*.05*(fy<.5?1:-1)});
+  for(let d=20;d<hw-8;d+=24)slots.push({x:cx+sd*(6+d),y:y-10});
+ });
+ return{cx,sh,slots};
+}
+function rs(){
+ const b=cv.getBoundingClientRect();W=b.width;H=b.height;
+ const d=Math.min(2,devicePixelRatio||1);
+ cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
+ S=Math.min(W,H*.85);geo=geom();
+ G.m=59*Math.min(1.4,Math.max(.85,W/520))+6;G.x=G.tx=Math.min(Math.max(G.x||W/2,G.m),W-G.m);
+}
+const ln=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+function starC(x,y,R,q){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,m=i%2?q:R;g.lineTo(x+Math.cos(a)*m,y+Math.sin(a)*m)}g.closePath();g.fill()}
+function ornC(x,y,a,c){
+ g.fillStyle='#f2c35b';g.fillRect(x-a*.36,y-a*1.25,a*.72,a*.45);
+ g.beginPath();g.arc(x,y,a,0,7);g.fillStyle=c;g.fill();
+ g.beginPath();g.ellipse(x-a*.36,y-a*.36,a*.28,a*.17,-.5,0,7);g.fillStyle='rgba(255,255,255,.6)';g.fill();
+}
+function bugC(x,y,a,rot){
+ g.save();g.translate(x,y);g.rotate(rot);g.strokeStyle='#0a0a0a';g.lineWidth=2;
+ for(const k of[-.45,0,.45])ln(-a*1.15,k*a,a*1.15,k*a);
+ g.fillStyle='#161616';g.beginPath();g.ellipse(0,a*.1,a*.75,a*.95,0,0,7);g.fill();
+ g.beginPath();g.arc(0,-a*.85,a*.45,0,7);g.fill();
+ g.strokeStyle='#e0413a';g.lineWidth=1.5;ln(0,-a*.1,0,a*.95);
+ g.fillStyle='#e0413a';g.beginPath();g.arc(-a*.2,-a*.95,a*.12,0,7);g.arc(a*.2,-a*.95,a*.12,0,7);g.fill();
+ g.restore();
+}
+function cena(){
+ g.fillStyle=VERDE;g.fillRect(0,0,W,H);
+ g.strokeStyle=LINE;g.lineWidth=Math.max(2.5,S*.006);g.lineCap='square';
+ ln(geo.cx,H*.13,geo.cx,H*.76);
+ for(const s of geo.sh){ln(s.x1,s.y,s.x2,s.y);ln(s.x2,s.y,s.x2,s.y-s.wh)}
+ g.fillStyle='#f2c35b';starC(geo.cx,H*.085,S*.05,S*.022);
+ g.globalAlpha=.25;ln(0,H-12,W,H-12);g.globalAlpha=1;
+ const a=Math.max(7,S*.021);
+ for(const d of G.dec){const sl=geo.slots[d.s];if(!sl)continue;d.t=Math.min(1,d.t+.07);ornC(sl.x,sl.y-(a-8),a*d.t,d.c)}
+}
+function caminhao(){
+ const ts=Math.min(1.4,Math.max(.85,W/520)),w=118*ts,x=G.x,wr=9*ts,by=H-14-wr;
+ const bl=x-w/2,br=x+w*.14,bt=by-28*ts,cr=x+w/2,ct=by-42*ts;
+ g.lineWidth=2.5;g.strokeStyle=LINE;g.fillStyle=VERDE;g.lineJoin='round';
+ g.beginPath();g.moveTo(bl,bt);g.lineTo(bl,by);g.lineTo(br,by);g.lineTo(br,bt);g.fill();g.stroke();
+ g.beginPath();g.moveTo(br+4*ts,by);g.lineTo(br+4*ts,ct);g.lineTo(cr-13*ts,ct);g.lineTo(cr,ct+17*ts);g.lineTo(cr,by);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(br+10*ts,ct+6*ts);g.lineTo(cr-15*ts,ct+6*ts);g.lineTo(cr-6*ts,ct+17*ts);g.lineTo(br+10*ts,ct+17*ts);g.closePath();g.stroke();
+ const ax=br+12*ts;ln(ax,ct,ax,ct-11*ts);
+ g.fillStyle=(G.t*2|0)%2?'#f2c35b':'#e0413a';g.beginPath();g.arc(ax,ct-13*ts,3*ts,0,7);g.fill();
+ for(const wx of[bl+w*.18,cr-w*.16]){g.beginPath();g.arc(wx,by,wr,0,7);g.fillStyle=VERDE;g.fill();g.stroke();g.beginPath();g.arc(wx,by,wr*.35,0,7);g.fillStyle=LINE;g.fill()}
+ g.fillStyle=LINE;g.font=`700 ${Math.round(12*ts)}px "Space Mono",monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText('TRUSS',(bl+br)/2,(bt+by)/2+2*ts);
+ return{l:bl-4,r:br+4,top:bt};
+}
+function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*7,v=60+Math.random()*180;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,life:.7+Math.random()*.4,c,s:2+Math.random()*3})}}
+const flt=(x,y,t,c)=>G.floats.push({x,y,t,c,life:1});
+function hud(){
+ $('#gscore').textContent=G.score;
+ $('#glives').innerHTML=Array.from({length:5},(_,i)=>`<svg viewBox="-12 -18 24 30" class="${i<G.lives?'':'off'}">${orn(0,0,10,'#e0413a')}</svg>`).join('');
+}
+function spawn(){
+ const vb=Math.max(.75,H/720),v=Math.min((150+G.t*5)*vb,520*vb),p=Math.random(),bp=Math.min(.3,.1+G.t*.004);
+ const type=p<.06?'star':p<.06+bp?'bug':'orn';
+ const a=(type==='star'?15:type==='bug'?13:12)*Math.max(.9,Math.min(1.35,W/560));
+ G.items.push({type,x:30+Math.random()*(W-60),y:-24,vy:v*(.85+Math.random()*.3),r:a,c:GP[Math.floor(Math.random()*GP.length)],rot:0,vr:(Math.random()-.5)*3,ph:Math.random()*6,sw:Math.random()*30});
+}
+function pega(it){
+ if(it.type==='bug'){G.lives--;G.shake=.4;burst(it.x,it.y,'#e0413a',14);flt(it.x,it.y,'bug!','#ff9a8f');hud();if(G.lives<=0)fim();return}
+ const pts=it.type==='star'?5:1;G.score+=pts;G.hits++;
+ flt(it.x,it.y-14,'+'+pts,'#f2c35b');burst(it.x,it.y,it.type==='star'?'#f2c35b':it.c,it.type==='star'?18:8);
+ const n=it.type==='star'?3:1;
+ for(let k=0;k<n&&G.dec.length<G.ord.length;k++)G.dec.push({s:G.ord[G.dec.length],c:it.type==='star'?GP[Math.floor(Math.random()*GP.length)]:it.c,t:0});
+ if(G.hits%20===0&&G.lives<5){G.lives++;flt(it.x,it.y-40,'+1 vida','#9fd3b4')}
+ hud();
+}
+function perde(it){
+ if(it.type!=='orn')return;
+ G.lives--;G.shake=.3;burst(it.x,H-14,it.c,12);flt(it.x,H-50,'ops!','#fbeee0');hud();
+ if(G.lives<=0)fim();
+}
+function upd(dt){
+ G.t+=dt;
+ const k=G.r-G.l;if(k)G.tx=Math.min(W-G.m,Math.max(G.m,G.tx+k*640*dt*Math.max(.8,W/900)));
+ G.x+=(G.tx-G.x)*Math.min(1,dt*14);
+ G.sp-=dt;if(G.sp<=0){spawn();G.sp=Math.max(.36,.95-G.t*.011)}
+ const b=G.bed;
+ for(const it of G.items){
+  it.y+=it.vy*dt;it.x+=Math.sin((G.t+it.ph)*2)*it.sw*dt;it.rot+=it.vr*dt;
+  if(b&&it.y+it.r*.4>=b.top&&it.y-it.r<b.top+20&&it.x>b.l&&it.x<b.r){it.done=1;pega(it)}
+  else if(it.y-it.r>H-12){it.done=1;perde(it)}
+  if(!G.run)break;
+ }
+ G.items=G.items.filter(i=>!i.done);
+}
+function draw(dt){
+ g.save();
+ if(G.shake>0){G.shake=Math.max(0,G.shake-dt);g.translate((Math.random()-.5)*14*G.shake,(Math.random()-.5)*14*G.shake)}
+ cena();
+ for(const it of G.items){
+  if(it.type==='orn'){g.save();g.translate(it.x,it.y);g.rotate(it.rot*.2);ornC(0,0,it.r,it.c);g.restore()}
+  else if(it.type==='star'){g.fillStyle='#f2c35b';g.save();g.translate(it.x,it.y);g.rotate(it.rot);starC(0,0,it.r*1.2,it.r*.5);g.restore()}
+  else bugC(it.x,it.y,it.r,it.rot*.3);
+ }
+ G.bed=caminhao();
+ for(const p of G.parts){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;g.globalAlpha=Math.max(0,p.life);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)}
+ G.parts=G.parts.filter(p=>p.life>0);
+ g.textAlign='center';g.font='700 20px "Space Mono",monospace';
+ for(const t of G.floats){t.life-=dt;t.y-=40*dt;g.globalAlpha=Math.max(0,t.life);g.fillStyle=t.c;g.fillText(t.t,t.x,t.y)}
+ G.floats=G.floats.filter(t=>t.life>0);
+ g.globalAlpha=1;
+ if(G.run&&G.ord.length&&G.dec.length>=G.ord.length){g.fillStyle='#f2c35b';g.font=`700 ${Math.round(Math.max(18,S*.04))}px "Familjen Grotesk",sans-serif`;g.fillText('Árvore completa! Continue pegando',W/2,H*.82)}
+ g.restore();
+}
+function step(now){
+ if(!G.open)return;
+ const dt=Math.min(.033,Math.max(0,(now-G.last)/1000));G.last=now;
+ if(G.run)upd(dt);
+ draw(dt);
+ requestAnimationFrame(step);
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function painel(tit,txt){
+ $('#gtit').textContent=tit;$('#gtxt').textContent=txt;
+ $('#gbest').textContent=G.best?`Seu recorde: ${G.best}`:'';
+ $('#gpanel').hidden=false;$('#gplay').focus();
+}
+function comecar(){
+ Object.assign(G,{run:true,score:0,lives:5,items:[],parts:[],floats:[],dec:[],t:0,sp:.6,hits:0,shake:0});
+ G.ord=shuffle([...geo.slots.keys()]);
+ $('#gpanel').hidden=true;hud();
+}
+function fim(){
+ G.run=false;G.items=[];
+ const novo=G.score>G.best;if(novo){G.best=G.score;try{localStorage.setItem('truss-natal-recorde',String(G.best))}catch(e){}}
+ const s=G.score;
+ const msg=s<10?'Bom aquecimento! A árvore ainda está meio pelada.':s<25?'Mandou bem! Já dá para tirar foto com essa árvore.':s<45?'Que árvore! Nível frota premium.':'Lendário! O Papai Noel quer você na logística dele.';
+ $('#glegenda').hidden=true;
+ painel(`${s} ${s===1?'ponto':'pontos'}${novo&&s?' · novo recorde!':''}`,msg);
+ $('#gplay').textContent='Jogar de novo';
+}
+function abrir(){
+ if(G.open)return;
+ G.open=true;$('#jogo').hidden=false;document.body.style.overflow='hidden';
+ rs();hud();$('#glegenda').hidden=false;$('#gplay').textContent='Começar';
+ painel('Enfeite a árvore da TRUSS','Mova o caminhão (arraste, mouse ou setas) para pegar os enfeites que caem: cada um vai direto para uma prateleira da árvore. Deixar cair um enfeite ou pegar um bug custa uma vida.');
+ G.last=performance.now();requestAnimationFrame(step);
+}
+function fechar(){G.open=false;G.run=false;$('#jogo').hidden=true;document.body.style.overflow='';$('#estrela').focus()}
+$('#glegenda').innerHTML=[['enfeite','+1',`<svg viewBox="-12 -18 24 30">${orn(0,0,10,'#f5a3b7')}</svg>`],['estrela','+5',`<svg viewBox="-14 -14 28 28"><path d="${starPath(0,0,13,5.5)}" fill="#f2c35b"/></svg>`],['bug','−1 vida','<svg viewBox="-14 -16 28 30"><path d="M-14 -5H14M-14 2H14M-14 9H14" stroke="#0a0a0a" stroke-width="2"/><ellipse cx="0" cy="2" rx="9" ry="11" fill="#161616" stroke="#f4f1e8" stroke-width="1"/><circle cx="0" cy="-10" r="5" fill="#161616" stroke="#f4f1e8" stroke-width="1"/></svg>']].map(([n,p,i])=>`<span>${i}${n} <b>${p}</b></span>`).join('');
+
+function start(data){
+ try{G.best=Math.max(Number(data&&data.best)||0,Number(localStorage.getItem('truss-natal-recorde'))||0)}catch(e){G.best=Number(data&&data.best)||0}
+ barTree();fundo();varal();tick();setInterval(tick,1000);
+
+ $('#vou').addEventListener('click',()=>{$('#ok').textContent='Que alegria! Anota aí: sexta-feira, 18/12, ao meio-dia. A festa fica completa com você.';chuva()});
+ $('#copiar').addEventListener('click',async()=>{
+  const t='Você está convidado(a) para a Confraternização de Natal da TRUSS!\nSexta-feira, 18 de dezembro de 2026, às 12h (meio-dia).\nDepois de um ano inteiro conectando frotas, chegou a hora de desligar o motor e conectar a gente. Te esperamos!';
+  try{await navigator.clipboard.writeText(t);$('#copiado').textContent='Convite copiado. É só colar no WhatsApp ou no e-mail.'}
+  catch(e){$('#copiado').textContent='Não deu para copiar por aqui; selecione o texto do convite e copie.'}
+ });
+
+ let cl=0,ct=0,buf='';
+ const est=$('#estrela');
+ est.addEventListener('click',()=>{
+  const n=Date.now();cl=n-ct<1600?cl+1:1;ct=n;
+  est.classList.remove('pulo');void est.offsetWidth;est.classList.add('pulo');
+  $('.dica').textContent=cl===1?'Isso! Mais duas vezes…':cl===2?'Só mais uma!':'Psst: a estrela esconde um presente.';
+  if(cl>=3){cl=0;abrir()}
+ });
+ addEventListener('keydown',e=>{
+  if(G.open){
+   if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){G.l=1;e.preventDefault()}
+   if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){G.r=1;e.preventDefault()}
+   if(e.key==='Escape')fechar();
+   return;
+  }
+  if(e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-5);if(buf==='truss')abrir()}
+ });
+ addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')G.l=0;
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')G.r=0;
+ });
+ const mira=e=>{const b=cv.getBoundingClientRect();G.tx=Math.min(W-G.m,Math.max(G.m,e.clientX-b.left))};
+ cv.addEventListener('pointerdown',e=>{mira(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+ cv.addEventListener('pointermove',mira);
+ $('#gplay').addEventListener('click',comecar);
+ $('#gsair').addEventListener('click',fechar);
+ $('#gfechar').addEventListener('click',fechar);
+ addEventListener('resize',()=>{if(G.open)rs()});
+ if(location.hash==='#jogo')abrir();
+}
+window.claude?.hot?.snapshot?.(()=>({best:G.best}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
