@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convite de Natal TRUSS</title>
-<meta name="claude:search" content="Convite animado para a confraternização de Natal da TRUSS em 18 de dezembro de 2026, ao meio-dia. Fundo vermelho com uma árvore feita de barras de dados, um varal de bolinhas com a data, uma frase em formato de árvore escrita como código e contagem regressiva. Tem um joguinho escondido (easter egg) em que um caminhão pega enfeites para decorar uma árvore de prateleiras em fundo verde.">
+<meta name="claude:search" content="Convite animado para a confraternização de Natal da TRUSS em 18 de dezembro de 2026, ao meio-dia. Fundo vermelho com uma árvore feita de barras de dados, um varal de bolinhas com a data que seguem o mouse ou o dedo, uma frase em formato de árvore escrita como código e contagem regressiva. Tem um joguinho escondido (easter egg) em que um caminhão pega enfeites para decorar uma árvore de prateleiras em fundo verde.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@ h2{font-size:clamp(30px,3.8vw,46px);line-height:1.05;font-weight:700;letter-spac
 /* varal */
 .varal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,48px);position:relative;overflow:hidden}
 #varal{width:100%;height:auto;display:block;overflow:visible}
-.sw{transform-box:view-box;animation:balanca 3.2s ease-in-out infinite alternate}
+.bola{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .feliz{font-size:clamp(34px,4.2vw,54px);line-height:1.05;font-weight:400}
 .feliz sup{font-size:.36em;vertical-align:top;margin-left:6px;color:var(--mut)}
 .feliz .ano{font-size:1.25em;font-weight:600}
@@ -256,14 +256,91 @@ function fundo(){
  $('#enfeites').innerHTML=h;
 }
 
-/* varal com a data */
+/* varal com a data: cada bolinha é um pêndulo elástico que segue o mouse ou o dedo */
 function varal(){
- const p=$('#corda'),L=p.getTotalLength();
- const bolas=[[.26,'1',-28,'#f2c35b'],[.42,'8',46,'#4fae74'],[.72,'1',-12,'#f5a3b7'],[.985,'2',40,'#9cc8dc']];
- $('#bolas').innerHTML=bolas.map(([fr,t,dx,cap],i)=>{
-  const q=p.getPointAtLength(L*fr),bx=q.x+dx,by=q.y+16,R=44;
-  return `<g class="sw" style="transform-origin:${f(q.x)}px ${f(q.y)}px;animation-duration:${(2.6+i*.5).toFixed(1)}s;animation-delay:-${i*.7}s"><line x1="${f(q.x)}" y1="${f(q.y)}" x2="${f(bx)}" y2="${f(by)}" stroke="#9cc8dc" stroke-width="2"/><path d="M${f(bx-8)} ${f(by+2)} a8 8 0 0 1 16 0" fill="none" stroke="${cap}" stroke-width="3"/><rect x="${f(bx-13)}" y="${f(by)}" width="26" height="15" rx="2" fill="${cap}"/><circle cx="${f(bx)}" cy="${f(by+12+R)}" r="${R}" fill="#f3e6d3"/><text x="${f(bx)}" y="${f(by+12+R)}" text-anchor="middle" dominant-baseline="central" font-family="Familjen Grotesk,sans-serif" font-size="52" font-weight="600" fill="#8e1b22">${t}</text></g>`;
- }).join('');
+ const p=$('#corda'),svg=$('#varal'),L=p.getTotalLength(),R=44,C=56,MAX=72;
+ const bolas=[[.26,'1',-28,'#f2c35b'],[.42,'8',46,'#4fae74'],[.72,'1',-12,'#f5a3b7'],[.985,'2',40,'#9cc8dc']].map(([fr,t,dx,cap],i)=>{
+  const q=p.getPointAtLength(L*fr);
+  return{t,cap,qx:q.x,qy:q.y,cx:q.x+dx,cy:q.y+16+C,x:0,y:0,vx:0,vy:0,tx:0,ty:0,fase:i*1.7,dono:null};
+ });
+ $('#bolas').innerHTML=bolas.map(b=>`<line stroke="#9cc8dc" stroke-width="2"/><g class="bola"><path d="M-8 ${2-C} a8 8 0 0 1 16 0" fill="none" stroke="${b.cap}" stroke-width="3"/><rect x="-13" y="${-C}" width="26" height="15" rx="2" fill="${b.cap}"/><circle r="${R}" fill="#f3e6d3"/><text text-anchor="middle" dominant-baseline="central" font-family="Familjen Grotesk,sans-serif" font-size="52" font-weight="600" fill="#8e1b22">${b.t}</text></g>`).join('');
+ const fios=$('#bolas').querySelectorAll('line'),grupos=$('#bolas').querySelectorAll('.bola');
+ const pts=new Map(); /* ponteiros ativos, em coordenadas da tela */
+ const marca=(id,x,y)=>{const v=pts.get(id);if(v){v.x=x;v.y=y}else pts.set(id,{x,y,ox:x,oy:y})};
+
+ function desenha(){
+  bolas.forEach((b,i)=>{
+   const x=b.cx+b.x,y=b.cy+b.y,g=Math.max(-18,Math.min(18,-b.x*.26)),a=g*Math.PI/180;
+   grupos[i].setAttribute('transform',`translate(${f(x)} ${f(y)}) rotate(${f(g)})`);
+   const l=fios[i];l.setAttribute('x1',f(b.qx));l.setAttribute('y1',f(b.qy));
+   l.setAttribute('x2',f(x+Math.sin(a)*C));l.setAttribute('y2',f(y-Math.cos(a)*C));
+  });
+ }
+ function move(dt,agora){
+  const m=svg.getScreenCTM();if(!m)return;
+  const inv=m.inverse(),loc=new Map();
+  pts.forEach((v,id)=>{
+   const q=new DOMPoint(v.x,v.y).matrixTransform(inv),o=new DOMPoint(v.ox,v.oy).matrixTransform(inv);
+   loc.set(id,{x:q.x,y:q.y,ox:o.x,oy:o.y});v.ox=v.x;v.oy=v.y;
+  });
+  /* solta quem perdeu o ponteiro ou foi puxado longe demais */
+  for(const b of bolas){const q=loc.get(b.dono);if(!q||Math.hypot(q.x-b.cx,q.y-b.cy)>MAX+R)b.dono=null}
+  /* cada ponteiro leva uma bolinha por vez; vale o trajeto todo, para pegar também o gesto rápido */
+  loc.forEach((q,id)=>{
+   if(bolas.some(b=>b.dono===id))return;
+   const dx=q.x-q.ox,dy=q.y-q.oy,n=dx*dx+dy*dy;
+   let perto=null,menor=R+8;
+   for(const b of bolas){
+    if(b.dono!==null)continue;
+    const bx=b.cx+b.x,by=b.cy+b.y,u=n?Math.max(0,Math.min(1,((bx-q.ox)*dx+(by-q.oy)*dy)/n)):0;
+    const d=Math.hypot(q.ox+dx*u-bx,q.oy+dy*u-by);
+    if(d<menor){menor=d;perto=b}
+   }
+   if(!perto)return;
+   if(Math.hypot(q.x-perto.cx,q.y-perto.cy)<=MAX+R)perto.dono=id;
+   else if(n){const z=70/Math.sqrt(n);perto.vx+=dx*z;perto.vy+=dy*z} /* passou voando: só um empurrãozinho */
+  });
+  for(const b of bolas){
+   const q=loc.get(b.dono);let tx=RM?0:Math.sin(agora/1500+b.fase)*6,ty=0,k=20,c=8.6;
+   if(q){
+    /* resistência crescente: perto acompanha, longe só se inclina na direção */
+    tx=q.x-b.cx;ty=q.y-b.cy;const d=Math.hypot(tx,ty);
+    if(d>0){const e=MAX*Math.tanh(d/MAX)/d;tx*=e;ty*=e}
+    k=42;c=13;
+   }
+   /* o alvo também desliza, para a bolinha arrancar e parar sem tranco */
+   const a=1-Math.exp(-dt*8);b.tx+=(tx-b.tx)*a;b.ty+=(ty-b.ty)*a;
+   b.vx+=((b.tx-b.x)*k-b.vx*c)*dt;b.vy+=((b.ty-b.y)*k-b.vy*c)*dt;
+   b.x+=b.vx*dt;b.y+=b.vy*dt;
+  }
+ }
+ let raf=0,ult=0;
+ const quadro=agora=>{
+  const dt=Math.min(.032,Math.max(0,(agora-ult)/1000));ult=agora;
+  move(dt/2,agora);move(dt/2,agora);desenha();raf=requestAnimationFrame(quadro);
+ };
+ desenha();
+ const vista=new IntersectionObserver(es=>{
+  const on=es[es.length-1].isIntersecting;
+  if(on&&!raf){ult=performance.now();raf=requestAnimationFrame(quadro)}
+  else if(!on&&raf){cancelAnimationFrame(raf);raf=0}
+ });
+ vista.observe(svg);
+
+ /* mouse e caneta */
+ const mouse=e=>{if(e.pointerType!=='touch')marca('m',e.clientX,e.clientY)};
+ addEventListener('pointermove',mouse,{passive:true});
+ document.documentElement.addEventListener('pointerleave',()=>pts.delete('m'));
+ addEventListener('blur',()=>pts.clear());
+ /* dedo: continua valendo enquanto a página rola */
+ const dedo=e=>{
+  const vivos=new Set([...e.touches].map(t=>t.identifier));
+  for(const id of[...pts.keys()])if(id!=='m'&&!vivos.has(id))pts.delete(id);
+  for(const t of e.touches)marca(t.identifier,t.clientX,t.clientY);
+ };
+ for(const ev of['touchstart','touchmove','touchend','touchcancel'])addEventListener(ev,dedo,{passive:true});
+ /* quem começa o toque na bolinha está puxando, não rolando */
+ $('#bolas').addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 }
 
 /* contagem regressiva */
